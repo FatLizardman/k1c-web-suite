@@ -59,7 +59,7 @@ the stock `nexusp` backend left completely untouched.
 ## Quick start
 
 ```bash
-git clone https://github.com/<FatLizardman>/k1c-web-suite.git
+git clone https://github.com/FatLizardman/k1c-web-suite.git
 cd k1c-web-suite
 pip install -r requirements.txt
 cp config.env.example config.env      # edit IPs + credentials
