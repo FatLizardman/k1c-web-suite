@@ -1,0 +1,26 @@
+#!/bin/sh
+# S51dropbear2 - second dropbear instance on port 2222 (host: ECDSA + RSA).
+#
+# The stock instance on :22 advertises ECDSA, but /etc/dropbear/dropbear_ecdsa_host_key
+# actually contains an RSA key, so clients that pick ECDSA (Cyberduck, OpenSSH
+# defaults) get their connection dropped mid-handshake. This instance offers a
+# GENUINE ECDSA key plus the RSA key, so every client negotiates cleanly -
+# including modern ones (paramiko 5, OpenSSH >= 8.8) that no longer offer
+# ssh-rsa at all.
+#
+# Runs after S48entware (same dir, alphabetical) so /opt is mounted, and is
+# order-safe against /etc/init.d/S50dropbear because it creates its own keys
+# if they are not there yet.
+RSA_KEY=/etc/dropbear/dropbear_rsa_host_key
+ECDSA_KEY=/etc/dropbear/dropbear_ecdsa_2222
+PIDFILE=/var/run/dropbear2.pid
+
+[ -f "$RSA_KEY" ] || dropbearkey -t rsa -f "$RSA_KEY" || exit 1
+[ -f "$ECDSA_KEY" ] || dropbearkey -t ecdsa -f "$ECDSA_KEY" || exit 1
+
+# already running?
+if [ -f "$PIDFILE" ]; then
+  kill -0 "$(cat "$PIDFILE")" 2>/dev/null && exit 0
+fi
+
+/sbin/dropbear -p 2222 -r "$RSA_KEY" -r "$ECDSA_KEY" -P "$PIDFILE"
