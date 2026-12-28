@@ -17,8 +17,8 @@ the stock `nexusp` backend left completely untouched.
 ================================================================
  k1c-web-suite installer — Creality K1C 2025
 ================================================================
- printer 10.8.3.7    : root-ssh [ok]  sftp:2222 [ok]  nexusp [ok]
- host    10.8.3.44   : bridge [ok]  mainsail [ok]  shim [ok]
+ printer [printer ip address]    : root-ssh [ok]  sftp:2222 [ok]  nexusp [ok]
+ host    [host ip address]       : bridge [ok]  mainsail [ok]  shim [ok]
 ----------------------------------------------------------------
  1) [Install] Printer access  (root SSH + SFTP :2222 + boot persistence)
  2) [Install] SFTP bridge     (OrcaSlicer / Cyberduck uploads -> host:7199)
@@ -69,8 +69,8 @@ python install.py                     # the menu
 Every module can also be driven non-interactively:
 
 ```bash
-python install.py --printer-ip 10.8.3.7 --host-ip 10.8.3.44 \
-                  --host-user evans --all --yes        # everything, unattended
+python install.py --printer-ip [printer ip address] --host-ip [docker host ip address] \
+                  --host-user [username] --all --yes        # everything, unattended
 python install.py --only bridge                        # one module
 python install.py --test                               # self-test only
 python install.py --status                             # one-line status
