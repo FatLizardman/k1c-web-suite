@@ -1,0 +1,15 @@
+# local settings and credentials — never commit
+config.env
+
+# keypairs (generated or referenced)
+*.pem
+id_*
+*.pub
+sftp_key*
+
+# upstream rooting tool — download it yourself, not redistributed here
+k1c-2025-exploit.py
+
+# python
+__pycache__/
+*.pyc
